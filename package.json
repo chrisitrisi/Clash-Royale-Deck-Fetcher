@@ -1,4 +1,17 @@
 {
+  "name": "clash-royale-deck-fetcher",
+  "version": "1.0.0",
+  "description": "Look up the last deck a Clash Royale player used, by clan name and player name",
+  "main": "deck.js",
+  "scripts": {
+    "start": "node deck.js"
+  },
+  "keywords": [
+    "clash-royale",
+    "clash-royale-api",
+    "cli",
+    "deck"
+  ],
   "dependencies": {
     "@varandas/clash-royale-api": "^2.2.0"
   }

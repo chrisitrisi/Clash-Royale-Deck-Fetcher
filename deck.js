@@ -92,14 +92,15 @@ async function fetchPlayerDeck(playerTag) {
   try {
     let [,, clanInput, playerName] = process.argv;
     if (!clanInput || !playerName) {
-      console.error('Usage: node index.js <ClanName|#ClanTag> <PlayerName>');
+      console.error('Usage: node deck.js <ClanName|#ClanTag> <PlayerName>');
       process.exit(1);
     }
     const playerNameLower = playerName.toLowerCase();
+    const isClanTag = clanInput.startsWith('#');
     clanInput = clanInput.replace(/^#/, '');
 
     // Determine clan tag
-    const clanTag = clanInput.startsWith('#')
+    const clanTag = isClanTag
       ? `#${clanInput}`
       : await findClanTag(clanInput, playerNameLower);
     console.log(`Clan Tag: ${clanTag}`);
